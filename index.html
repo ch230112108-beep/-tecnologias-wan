@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tecnologías WAN: PPP, xDSL, Frame Relay, ISDN y ATM</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f4f6fb;--card:#fff;--tx:#1b1f2a;--mu:#586075;--bd:#dde2ee;--ok:#1b8a4b;--bad:#c23b3b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12141b;--card:#1c2030;--tx:#eceff7;--mu:#a6aec3;--bd:#2d3350;--ok:#4fd08a;--bad:#ff8080}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12141b;--card:#1c2030;--tx:#eceff7;--mu:#a6aec3;--bd:#2d3350;--ok:#4fd08a;--bad:#ff8080}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1d3a8a,#6d4bd8);color:#fff;padding:36px 20px 28px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(26px,6vw,42px)}header p{margin:0;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:2px solid var(--c);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font:600 15px inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--c);color:#fff}
+#p,.box{background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c,#6d4bd8);border-radius:14px;padding:18px;margin-bottom:18px}
+h2{margin:0;color:var(--c)}h2 small{font-size:15px;color:var(--mu);font-weight:500;display:block}
+h3{margin:18px 0 6px;font-size:18px}.lead{color:var(--mu);margin:6px 0 4px}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+svg{width:100%;height:auto;max-width:100%;color:var(--tx);font-family:inherit;margin:8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--c);border-radius:8px;padding:4px 10px;font-size:14px}
+.lab{background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:12px;padding:4px 14px 14px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--c);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--c);color:#fff}
+.out{margin-top:10px;min-height:48px;padding:10px 12px;border-left:4px solid var(--c);background:var(--card);border-radius:6px}
+.vid{display:inline-block;margin-top:16px;background:var(--c);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left}th{background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.q em{display:block;color:var(--mu);font-size:14px;margin-top:4px}
+footer{max-width:860px;margin:0 auto;padding:0 14px 30px;color:var(--mu);font-size:13px}
+</style></head><body>
+<header><h1>Tecnologías WAN</h1><p>Conectando redes a largas distancias · Tema 3.4 · Investigación individual por Julio Noe Villalobos Lopez</p></header>
+<main>
+<nav id="nav" aria-label="Tecnologías"></nav>
+<article id="p"></article>
+<section class="box" style="--c:#1d3a8a"><h2>Comparativa rápida</h2><div class="wrap"><table>
+<tr><th>Tecnología</th><th>Capa OSI</th><th>Medio / acceso</th><th>Velocidad típica</th><th>Situación actual</th></tr>
+<tr><td>PPP</td><td>2</td><td>Serial, Ethernet (PPPoE)</td><td>Depende del enlace</td><td>Vigente (PPPoE, enlaces seriales)</td></tr>
+<tr><td>xDSL</td><td>1 y 2</td><td>Par de cobre</td><td>1 a 100+ Mbps</td><td>En declive frente a fibra</td></tr>
+<tr><td>Frame Relay</td><td>2</td><td>Líneas arrendadas</td><td>56 kbps a T1/E1</td><td>Legado, reemplazada por MPLS/VPN</td></tr>
+<tr><td>ISDN</td><td>1 a 3</td><td>Línea digital</td><td>128 kbps (BRI) a ≈2 Mbps (PRI)</td><td>Legado</td></tr>
+<tr><td>ATM</td><td>2</td><td>Fibra (SONET/SDH)</td><td>155 Mbps (OC-3) y más</td><td>Legado en redes troncales</td></tr>
+</table></div></section>
+<section class="box" style="--c:#6d4bd8"><h2>Pon a prueba lo aprendido</h2><div id="quiz"></div><h3 id="sc"></h3></section>
+</main>
+<footer><b>Referencias:</b> RFC 1661 (PPP); ITU-T G.992.x y G.993.2 (ADSL y VDSL2); ITU-T Q.922 (Frame Relay); ITU-T I.430 e I.431 (ISDN BRI y PRI); ITU-T I.361 (capa ATM). Los diagramas son ilustraciones propias; los videos se abren en una pestaña nueva.</footer>
+<script>
+const T=[
+{n:"PPP",f:"Point-to-Point Protocol",c:"#6d4bd8",s:"El protocolo de capa 2 para enlaces punto a punto.",
+g:["Protocolo de capa de enlace de datos definido en el RFC 1661, evolución de HDLC.","Diseñado para enlaces punto a punto.","Ofrece encapsulamiento, autenticación y control del enlace (LCP) y negociación de protocolos de red (NCP)."],
+u:["Establecer, mantener y terminar enlaces entre dos dispositivos.","Autenticar con PAP (texto claro) o CHAP (desafío con hash).","Multiplexar protocolos de capa 3 como IPv4 e IPv6."],
+i:["Se configura en routers con interfaz serial (encapsulation ppp en Cisco).","Funciona sobre líneas telefónicas, enlaces dedicados o, como PPPoE, sobre Ethernet.","Admite compresión y Multilink PPP para agrupar enlaces."],
+a:["Conexiones punto a punto entre sucursales.","Acceso remoto a redes y autenticación de abonados de ISP (PPPoE).","Enlaces dedicados de proveedor."],
+k:["Routers Cisco, MikroTik, etc.","Interfaces seriales o Ethernet","Autenticación PAP/CHAP","Enlaces de operador"],
+d:[["Router A","Router B"],["enlace punto a punto (LCP + NCP)"]],w:"Fases de una sesión PPP",
+h:[["1. Establecer (LCP)","Los extremos negocian parámetros del enlace: MTU, método de autenticación y calidad."],["2. Autenticar","PAP envía usuario y clave en texto claro; CHAP usa un desafío con hash y es más seguro."],["3. Negociar (NCP)","Se configura cada protocolo de red; por ejemplo, IPCP asigna la dirección IP."],["4. Transferir","Los datos viajan encapsulados en tramas PPP."],["5. Terminar","Se cierra el enlace con mensajes Terminate-Request y Terminate-Ack."]],
+v:"PPP point to point protocol explained"},
+{n:"xDSL",f:"Digital Subscriber Line",c:"#1f9d55",s:"Banda ancha sobre el par de cobre de la línea telefónica.",
+g:["Familia de tecnologías de acceso de banda ancha.","Utiliza el par de cobre de la línea telefónica.","Variantes: ADSL, ADSL2, ADSL2+, VDSL, VDSL2 y otras. La velocidad baja con la distancia a la central."],
+u:["Proporcionar acceso a Internet de alta velocidad.","Transmitir datos, voz y video por la misma línea: la voz usa frecuencias bajas y los datos las superiores.","Velocidades de subida y bajada distintas (asimétrico) o iguales (simétrico)."],
+i:["Módem o router xDSL del lado del usuario.","DSLAM en la central del proveedor, que concentra las líneas.","Filtros o splitters para separar voz y datos; aprovecha la infraestructura telefónica existente."],
+a:["Acceso a Internet en hogares y pequeñas empresas.","Sucursales con requerimientos moderados de ancho de banda.","Respaldo de enlaces principales."],
+k:["Módems/routers xDSL","DSLAM del proveedor","Línea telefónica de cobre","Filtros y splitters"],
+d:[["Hogar","DSLAM","Internet"],["par de cobre","red del proveedor"]],w:"Variantes de xDSL (valores máximos teóricos)",
+h:[["ADSL","Hasta ≈8 Mbps de bajada y ≈1 Mbps de subida. Asimétrico."],["ADSL2","Hasta ≈12 Mbps de bajada, con mejor alcance y diagnóstico."],["ADSL2+","Hasta ≈24 Mbps de bajada en distancias cortas."],["VDSL","Hasta ≈52 Mbps de bajada y ≈16 Mbps de subida, solo en distancias cortas."],["VDSL2","Hasta ≈100 Mbps (perfil 17a) en distancias muy cortas; base de las redes FTTC."]],
+v:"ADSL VDSL how DSL works DSLAM"},
+{n:"Frame Relay",f:"Conmutación de tramas",c:"#e0731a",s:"Circuitos virtuales eficientes para interconectar sedes.",
+g:["Tecnología de conmutación de paquetes (tramas) de capa 2, derivada de X.25 pero más ligera.","Utiliza circuitos virtuales permanentes (PVC) o conmutados (SVC).","Pensada para comunicación eficiente y económica entre sedes."],
+u:["Transportar datos en tramas de longitud variable.","Multiplexar varios PVC sobre un mismo enlace físico, cada uno identificado por un DLCI.","Gestionar la congestión y garantizar un ancho de banda mínimo (CIR)."],
+i:["Routers con interfaz serial y encapsulation frame-relay.","Configuración de PVC con DLCI (Data Link Connection Identifier), manual o con Inverse ARP.","Servicio proporcionado por operadores, con CSU/DSU del lado del cliente."],
+a:["Interconexión de sucursales y redes multisitio.","Aplicaciones con tráfico en ráfagas y requerimientos moderados.","Hoy casi sustituida por MPLS, VPN e Internet."],
+k:["Routers con interfaz Frame Relay","PVC y DLCI","Red del operador","CSU/DSU"],
+d:[["Sucursal","Red Frame Relay","Oficina central"],["PVC DLCI 102","PVC DLCI 201"]],w:"Conceptos clave de Frame Relay",
+h:[["DLCI","Identificador de 10 bits, de significado local, de cada circuito virtual en un enlace."],["CIR","Velocidad de información comprometida: el ancho de banda que el operador garantiza."],["FECN","Avisa de congestión hacia el destino."],["BECN","Avisa de congestión hacia el origen para que reduzca su velocidad."],["DE","Marca tramas descartables primero cuando hay congestión."],["LMI","Señalización entre router y switch: estado de los PVC y keepalive."]],
+v:"Frame Relay explained DLCI PVC"},
+{n:"ISDN",f:"Integrated Services Digital Network",c:"#2478d6",s:"Voz, datos y video sobre una red digital integrada.",
+g:["Red digital que integra servicios de voz, datos y video.","Utiliza la infraestructura de líneas telefónicas.","Canales B de 64 kbps para voz o datos y un canal D para señalización."],
+u:["Proporcionar servicios de comunicación digital integrados.","Soportar voz y datos simultáneamente; los canales B pueden agruparse.","Establecer conexiones rápidas y servicios suplementarios (llamada en espera, transferencia)."],
+i:["Terminal Adapter (TA) o routers con interfaz BRI/PRI.","Requiere línea digital proporcionada por el operador.","Marcación bajo demanda (DDR) con PPP y configuración del tipo de switch."],
+a:["Acceso remoto de usuarios y oficinas pequeñas.","Respaldo de enlaces dedicados (dial backup).","Videoconferencia y voz digital con PBX (PRI)."],
+k:["TA ISDN","Routers con interfaz BRI/PRI","Línea telefónica digital","Servicios del operador ISDN"],
+d:[["TA ISDN","Red ISDN"],["2 canales B (64k) + 1 canal D (16k)"]],w:"Calculadora de canales ISDN",
+h:[["BRI","2B + D(16 kbps). Línea de 144 kbps; 128 kbps útiles de voz o datos. Pensado para hogares y oficinas pequeñas."],["PRI T1","23B + D(64 kbps) = 1.536 Mbps + 8 kbps de entramado = 1.544 Mbps. Norteamérica y Japón."],["PRI E1","30B + D(64 kbps) + sincronización = 32 canales de 64 kbps = 2.048 Mbps. Europa y otras regiones."]],
+v:"ISDN BRI PRI explained"},
+{n:"ATM",f:"Asynchronous Transfer Mode",c:"#b0368f",s:"Conmutación de celdas fijas de 53 bytes con QoS.",
+g:["Tecnología de conmutación de celdas, orientada a conexión.","Usa celdas de tamaño fijo de 53 bytes: 5 de encabezado y 48 de datos.","Diseñada para transportar voz, datos y video con alta eficiencia."],
+u:["Transmitir información en celdas con baja latencia y retardo predecible.","Soportar varios tipos de tráfico: CBR, VBR, ABR y UBR.","Ofrecer calidad de servicio (QoS) garantizada."],
+i:["Switches y routers con interfaces ATM (OC-3, OC-12, STM-1).","Circuitos virtuales (PVC o SVC) identificados por VPI/VCI.","Capas de adaptación AAL (AAL1 para voz, AAL5 para datos); usada sobre todo por operadores."],
+a:["Redes troncales de proveedores con voz, video y datos.","Conexiones corporativas de alta demanda.","Base histórica de ADSL y de servicios multimedia."],
+k:["Switches y routers ATM","Interfaces OC-3, STM-1","Red del operador","Configuración de VC y QoS"],
+d:[["Router","Switch ATM","Red ATM"],["celdas de 53 bytes","VPI/VCI"]],w:"Anatomía de una celda ATM (53 bytes)",
+h:[["GFC (4 bits)","Control de flujo genérico; solo existe en la interfaz usuario-red (UNI)."],["VPI (8)","Identificador de ruta virtual."],["VCI (16)","Identificador de canal virtual dentro de la ruta."],["PTI (3)","Tipo de carga: datos de usuario o gestión, e indicador de congestión."],["CLP (1)","Prioridad de pérdida: con 1, la celda se descarta primero."],["HEC (8)","Control de errores del encabezado; también delimita las celdas. Los 5 campos suman 40 bits = 5 bytes."],["Datos (48 bytes)","Carga útil. El encabezado representa 5/53 ≈ 9.4 % de sobrecarga."]],
+v:"ATM asynchronous transfer mode explained"}];
+const $=s=>document.querySelector(s);
+function dia(a,l,c){const n=a.length,s=700/n;let o='<svg viewBox="0 0 700 110" role="img" aria-label="Diagrama de '+a.join(", ")+'">';
+a.forEach((x,i)=>{const cx=s*i+s/2;o+=`<rect x="${cx-58}" y="38" width="116" height="40" rx="8" fill="${c}"/><text x="${cx}" y="63" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${x}</text>`;
+if(i<n-1){const nx=s*(i+1)+s/2;o+=`<line x1="${cx+58}" y1="58" x2="${nx-58}" y2="58" stroke="${c}" stroke-width="3" stroke-dasharray="${i%2?'6 4':'0'}"/><text x="${(cx+nx)/2}" y="46" text-anchor="middle" fill="currentColor" font-size="11">${l[i]}</text>`}});return o+"</svg>"}
+function show(x){const t=T[x];document.querySelectorAll("#nav button").forEach((b,i)=>b.setAttribute("aria-selected",i==x));
+const p=$("#p");p.style.setProperty("--c",t.c);
+const L=([h,l])=>`<section><h3>${h}</h3><ul>${l.map(e=>`<li>${e}</li>`).join("")}</ul></section>`;
+p.innerHTML=`<h2>${t.n}<small>${t.f}</small></h2><p class="lead">${t.s}</p>${dia(t.d[0],t.d[1],t.c)}`+
+[["⚙️ Generalidades",t.g],["🎯 Función",t.u],["🛠️ Implementación",t.i],["📈 Casos de uso",t.a]].map(L).join("")+
+`<section><h3>🧰 Tecnologías para su implementación</h3><div class="tags">${t.k.map(e=>`<span>${e}</span>`).join("")}</div></section>`+
+`<div class="lab"><h3>🧪 ${t.w}</h3><div class="chips">${t.h.map((c,j)=>`<button aria-pressed="false" data-j="${j}">${c[0]}</button>`).join("")}</div><div class="out" aria-live="polite">Toca una opción para ver su explicación.</div></div>`+
+`<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.v)}">▶ Ver videos sobre ${t.n}</a>`;
+p.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{p.querySelectorAll(".chips button").forEach(o=>o.setAttribute("aria-pressed",o===b));p.querySelector(".out").textContent=t.h[b.dataset.j][1]})}
+T.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t.n;b.style.setProperty("--c",t.c);b.onclick=()=>show(i);$("#nav").append(b)});
+show(0);
+const Q=[["¿Qué tecnología transporta la información en celdas de 53 bytes?",["PPP","Frame Relay","ISDN","ATM"],3,"ATM usa 5 bytes de encabezado y 48 de datos."],
+["¿Qué canales componen un acceso ISDN BRI?",["2B + D","23B + D","30B + D","1B + 2D"],0,"BRI = 2 canales B de 64 kbps y un canal D de 16 kbps."],
+["¿Qué identifica cada PVC en Frame Relay?",["Dirección MAC","DLCI","SSID","VPI"],1,"El DLCI identifica el circuito virtual en el enlace."],
+["¿Qué equipo del proveedor concentra las líneas xDSL?",["CSU/DSU","Terminal Adapter","DSLAM","Hub"],2,"El DSLAM está en la central y concentra las líneas de los abonados."],
+["¿Qué protocolo incluye autenticación PAP y CHAP?",["PPP","ATM","xDSL","ISDN"],0,"PAP y CHAP son los métodos de autenticación de PPP."]];
+let sc=0,done=0;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p>`;
+q[1].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;done++;
+b.classList.add(j==q[2]?"ok":"no");if(j==q[2])sc++;else d.querySelectorAll("button")[q[2]].classList.add("ok");
+d.insertAdjacentHTML("beforeend",`<em>${q[3]}</em>`);$("#sc").textContent=`Aciertos: ${sc} de ${Q.length}${done==Q.length?(sc==Q.length?" 🎉 ¡Perfecto!":" · ¡Buen intento!"):""}`};d.append(b)});$("#quiz").append(d)});
+</script></body></html>
